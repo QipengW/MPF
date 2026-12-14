@@ -131,3 +131,22 @@ Each setting has a fixed model configuration. The trainer uses Adam at 0.001 and
 | [train.py](train.py), [evaluate.py](evaluate.py) | Independent fitting and evaluation commands |
 
 The fused predictors use the channel and phase embeddings of [EMAformer](https://github.com/PlanckChang/EMAformer) and the series-core pooling operation of [SOFTS](https://github.com/Secilia-Cxy/SOFTS) in the settings identified in the configuration file. Please credit the original methods and dataset providers when using these experiments.
+
+## What information determines the forecast shape?
+
+Run `python shape_comparisons.py --data data` to fit four outputs on identical validation draws and score them at the original test origins. The script reuses any fitted output archives in its output directory. Supply a fresh `--out` directory for another fit. The comparison uses seed 42, 600 Adam updates at 0.003, 4,096 observations per update and a separate gradient norm limit of one per output. It leaves all supplied checkpoints intact.
+
+[Paired scores](results/shape_comparisons.csv) report four fits and the saved MPF output evaluated on the same device. Each output uses the same 16-unit hidden layer architecture. Restricted masks the last-observation deviation and the two window-scale features. Atoms fits 19 equally weighted support points, recentered and rescaled at each prediction. Free estimates a location shift in units of the supplied scale and a log scale multiplier as two extra outputs. Paired refits MPF with the full input. The free output can change point forecasts. Its MSE, MAE and absolute change in forecast mean are included in the file. Gain is 100 times one minus the ratio of the paired CRPS to the comparator CRPS. Intervals use the original paired block or subject bootstrap.
+
+The history features lower CRPS in 14 of 15 settings. Both moment-preserving families improve on the matched Gaussian in all 15. The two-component model beats the discrete distribution in nine. Letting both moments change reduces CRPS in ten settings. The [sensitivity checks](results/sensitivity.csv) use the first eligible origin in each consecutive run and stride 96 plus the horizon within each setting. They also compare the Gaussian and mixture at the same refitted scale.
+
+## Jena temporal extension
+
+Get the original Beutenberg archive files `mpi_roof_2020a.zip`, `mpi_roof_2021a.zip` and `mpi_roof_2021b.zip` from the [Max Planck Institute for Biogeochemistry](https://www.bgc-jena.mpg.de/wetter/weather_data.html) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Keep them in the data directory with weather.csv. The 2020 archive checks the station and column order. The two 2021 files supply all input and forecast windows, using the 2020 training statistics and continuing the observation index.
+
+```bash
+python check_jena.py --data data --archives data
+python thresholds.py --data data --archives data
+```
+
+The [frozen forecasts](results/jena_2021.csv) cover all three horizons. The [threshold analysis](results/thresholds.csv) evaluates the 24th lead of the 96-step model. Events use the recorded temperatures at or below 0, 3 and 7 degrees Celsius. The paired intervals are pointwise. The 2021 analyses use the same 52,369 origins for the 96-step model.

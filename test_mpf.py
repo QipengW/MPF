@@ -9,6 +9,27 @@ from teacher import teacher_pass
 
 
 class ForecastTests(unittest.TestCase):
+    def test_output_controls(self):
+        from shape_comparisons import Output, K
+        z = torch.randn(17,6)
+        m, s, y = torch.randn(17), torch.rand(17)+0.5, torch.randn(17)
+        heads = {v: Output(v) for v in ['restricted','paired','atoms','free']}
+        self.assertEqual([sum(p.numel() for p in v.parameters()) for v in heads.values()],
+                         [163,163,435,197])
+        torch.testing.assert_close(heads['paired'](z,m,s,y),heads['free'](z,m,s,y))
+        with torch.no_grad():
+            heads['atoms'].body[-1].weight.normal_(0,0.3)
+            heads['restricted'].body[-1].weight.normal_(0,0.3)
+        raw = heads['atoms'].body(z)
+        atoms = m[:,None]+s[:,None]*(raw-raw.mean(1,True))/raw.std(1,unbiased=False,keepdim=True)
+        torch.testing.assert_close(atoms.mean(1),m)
+        torch.testing.assert_close(atoms.var(1,unbiased=False),s.square())
+        direct = (atoms-y[:,None]).abs().mean(1) - 0.5*(atoms[:,:,None]-atoms[:,None,:]).abs().mean((1,2))
+        torch.testing.assert_close(heads['atoms'](z,m,s,y), direct)
+        perturbed = z.clone()
+        perturbed[:,2:5] += 5.
+        torch.testing.assert_close(heads['restricted'](z,m,s,y), heads['restricted'](perturbed,m,s,y))
+
     @classmethod
     def setUpClass(cls):
         seed()

@@ -8,6 +8,16 @@ from mpf import load_pretrained
 from distribution import normal_crps, features, crps_mix, quantile, seed
 
 
+def nonoverlap(per, horizon):
+    """One origin every 96+h steps from the first eligible origin of each run."""
+    idx = per[:, 0].astype(np.int64)
+    first = np.maximum.accumulate(np.where(np.r_[True, np.diff(idx) > 1], idx, -1))
+    use = per[(idx-first) % (96+horizon) == 0]
+    assert len(use) and (np.diff(use[:, 0]) >= 96+horizon).all()
+    return dict(disjoint_count=len(use),
+                disjoint_gain_pct=float(100*(1-use[:, 2].sum()/use[:, 1].sum())))
+
+
 def intervals(key, arr, seq, series):
     rng = np.random.default_rng(4042 + seq)
     x = arr[:, [1, 2, 3, 4]]
@@ -77,9 +87,13 @@ def evaluate(setting, folder=ROOT / "data", weights=None, batch=None, bootstrap=
     row = dict(zip(scores, (total[:-1] / total[-1]).tolist()))
     row.update(targets=int(total[-1]), relative_gain_pct=100 * (1 - row["mpf"] / row["gaussian"]))
     row["origin_win_rate"] = float((per[:, 2] < per[:, 1]).mean())
+    row.update(nonoverlap(per, cfg["horizon"]))
+    row["refitted_gain_pct"] = 100 * (1-row["scale_shape"]/row["scale"])
     if bootstrap:
         ci = intervals(setting, per, list(SETTINGS).index(setting), data)
         row.update(lower95_pct=float(ci[0, 0]), upper95_pct=float(ci[0, 1]))
+        sc = intervals(setting, per[:, [0,3,4,1,2]], list(SETTINGS).index(setting), data)[0]
+        row.update(refitted_low=float(sc[0]), refitted_high=float(sc[1]))
     return row
 
 
