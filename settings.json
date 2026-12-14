@@ -1,0 +1,517 @@
+{
+  "Traffic_96": {
+    "dataset": "Traffic",
+    "horizon": 96,
+    "branch": "contrast",
+    "features": 862,
+    "period": 168,
+    "fold_lengths": [
+      10526,
+      3509,
+      3509
+    ],
+    "origins": [
+      10335,
+      3414,
+      3414
+    ],
+    "batch": 32,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1700,
+    "seed": 42,
+    "network": {
+      "teacher": "none"
+    },
+    "weights_sha256": "e3b3dcc98e6f344da6aab49a59b2678cb66e489467ba77ffa110324966b5f013"
+  },
+  "Traffic_192": {
+    "dataset": "Traffic",
+    "horizon": 192,
+    "branch": "align",
+    "features": 862,
+    "period": 168,
+    "fold_lengths": [
+      10526,
+      3509,
+      3509
+    ],
+    "origins": [
+      10239,
+      3318,
+      3318
+    ],
+    "batch": 32,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1850,
+    "seed": 42,
+    "network": {
+      "teacher": "none"
+    },
+    "weights_sha256": "1b8ac15e6de82805214e0276fa22fdb7b88c2242fe90fbcb742e5ae5ac547528"
+  },
+  "Traffic_336": {
+    "dataset": "Traffic",
+    "horizon": 336,
+    "branch": "contrast",
+    "features": 862,
+    "period": 168,
+    "fold_lengths": [
+      10526,
+      3509,
+      3509
+    ],
+    "origins": [
+      10095,
+      3174,
+      3174
+    ],
+    "batch": 32,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1275,
+    "seed": 42,
+    "network": {
+      "teacher": "none"
+    },
+    "weights_sha256": "c094b21a6cf568815c5456a899dc7e164bfd704759a53985d0bdda2898daa174"
+  },
+  "Geoscience_96": {
+    "dataset": "Geoscience",
+    "horizon": 96,
+    "branch": "balanced",
+    "features": 4,
+    "period": 365,
+    "fold_lengths": [
+      11395,
+      3799,
+      3799
+    ],
+    "origins": [
+      11204,
+      3704,
+      3704
+    ],
+    "batch": 512,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 25,
+    "seed": 42,
+    "network": {
+      "teacher": "none"
+    },
+    "weights_sha256": "3c116f2feeeddd3c49f2cb340df7da40bbf524ba6a76a13e5acaf2292730c4bb"
+  },
+  "Geoscience_192": {
+    "dataset": "Geoscience",
+    "horizon": 192,
+    "branch": "robust",
+    "features": 4,
+    "period": 365,
+    "fold_lengths": [
+      11395,
+      3799,
+      3799
+    ],
+    "origins": [
+      11108,
+      3608,
+      3608
+    ],
+    "batch": 512,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 175,
+    "seed": 42,
+    "network": {
+      "teacher": "none"
+    },
+    "weights_sha256": "fa0f8d30927ba7a0fa2df5dacb2b78168977599f878e9f09521452493b8d3f7b"
+  },
+  "Geoscience_336": {
+    "dataset": "Geoscience",
+    "horizon": 336,
+    "branch": "robust",
+    "features": 4,
+    "period": 365,
+    "fold_lengths": [
+      11395,
+      3799,
+      3799
+    ],
+    "origins": [
+      10964,
+      3464,
+      3464
+    ],
+    "batch": 512,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "teacher": "none"
+    },
+    "weights_sha256": "76d05c6b84f71d653aae5e91f1122d8c628f1d69cb6472b9b23816a42111b83c"
+  },
+  "Weather_96": {
+    "dataset": "Weather",
+    "horizon": 96,
+    "branch": "local",
+    "features": 21,
+    "period": 144,
+    "fold_lengths": [
+      31617,
+      10539,
+      10540
+    ],
+    "origins": [
+      31426,
+      10444,
+      10445
+    ],
+    "batch": 64,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "width": 64,
+      "groups": 4,
+      "resolution": 12,
+      "season": "learned",
+      "dropout": 0.05,
+      "crps_weight": 0.5,
+      "mae_weight": 0.75,
+      "teacher": "future",
+      "teacher_weight": 0.6,
+      "context": 12,
+      "distance": "cdf",
+      "gate": "reliable",
+      "bandwidth": 0.15,
+      "spectral": 0,
+      "neighbors": 0,
+      "arm": "moments_mae",
+      "encoder": "EMAformer"
+    },
+    "weights_sha256": "e68bddd9bb854b6fcdd405bb3404ed821771830d6a0dc07198144ba4ffeffce8"
+  },
+  "Weather_192": {
+    "dataset": "Weather",
+    "horizon": 192,
+    "branch": "local",
+    "features": 21,
+    "period": 144,
+    "fold_lengths": [
+      31617,
+      10539,
+      10540
+    ],
+    "origins": [
+      31330,
+      10348,
+      10349
+    ],
+    "batch": 64,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "width": 112,
+      "groups": 8,
+      "resolution": 8,
+      "season": "learned",
+      "dropout": 0.1,
+      "crps_weight": 0.35,
+      "mae_weight": 0.75,
+      "teacher": "none",
+      "teacher_weight": 0.5,
+      "context": 12,
+      "distance": "cdf",
+      "gate": "reliable",
+      "bandwidth": 0.15,
+      "spectral": 0,
+      "neighbors": 0,
+      "arm": "moments_mae",
+      "encoder": "EMAformer"
+    },
+    "weights_sha256": "661965fd226ce5b30edf217b345e09f20363055d9b4fede0f4ad9ca43297011f"
+  },
+  "Weather_336": {
+    "dataset": "Weather",
+    "horizon": 336,
+    "branch": "local",
+    "features": 21,
+    "period": 144,
+    "fold_lengths": [
+      31617,
+      10539,
+      10540
+    ],
+    "origins": [
+      31186,
+      10204,
+      10205
+    ],
+    "batch": 64,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "width": 64,
+      "groups": 4,
+      "resolution": 12,
+      "season": "learned",
+      "dropout": 0.05,
+      "crps_weight": 0.5,
+      "mae_weight": 0.75,
+      "teacher": "none",
+      "teacher_weight": 0.5,
+      "context": 12,
+      "distance": "cdf",
+      "gate": "reliable",
+      "bandwidth": 0.15,
+      "spectral": 0,
+      "neighbors": 0,
+      "arm": "moments_mae",
+      "encoder": "EMAformer"
+    },
+    "weights_sha256": "32c36f8bf31831a5a48d9e583bf078a20637535f1ce3ab122da74cc46e5e15e9"
+  },
+  "ECG_96": {
+    "dataset": "ECG",
+    "horizon": 96,
+    "branch": "local",
+    "features": 2,
+    "period": 60,
+    "fold_lengths": [
+      43320,
+      14440,
+      14440
+    ],
+    "origins": [
+      35680,
+      10735,
+      10735
+    ],
+    "batch": 256,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "width": 16,
+      "groups": 0,
+      "resolution": 48,
+      "season": "learned",
+      "dropout": 0.3,
+      "crps_weight": 0.7,
+      "mae_weight": 0.1,
+      "teacher": "none",
+      "teacher_weight": 0.5,
+      "context": 12,
+      "distance": "cdf",
+      "gate": "reliable",
+      "bandwidth": 0.15,
+      "history_variant": "smooth",
+      "neighbors": 0,
+      "spectral": 8
+    },
+    "weights_sha256": "51d34bb1c405f96c70ac34e5b662ade2731dcb997acd37088e58850f4cd0a915"
+  },
+  "ECG_192": {
+    "dataset": "ECG",
+    "horizon": 192,
+    "branch": "local",
+    "features": 2,
+    "period": 60,
+    "fold_lengths": [
+      43320,
+      14440,
+      14440
+    ],
+    "origins": [
+      31840,
+      6991,
+      6991
+    ],
+    "batch": 256,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "width": 16,
+      "groups": 0,
+      "resolution": 48,
+      "season": "learned",
+      "dropout": 0.3,
+      "crps_weight": 0.7,
+      "mae_weight": 0.75,
+      "teacher": "none",
+      "teacher_weight": 0.5,
+      "context": 12,
+      "distance": "cdf",
+      "gate": "reliable",
+      "bandwidth": 0.15,
+      "spectral": 8,
+      "neighbors": 0,
+      "arm": "moments_mae",
+      "encoder": "SOFTS"
+    },
+    "weights_sha256": "ef5bbd003f8e0b5b51d92b75d8f5edfbbaa5ef8350f64b1bb0e4991d114759d8"
+  },
+  "ECG_336": {
+    "dataset": "ECG",
+    "horizon": 336,
+    "branch": "local",
+    "features": 2,
+    "period": 60,
+    "fold_lengths": [
+      43320,
+      14440,
+      14440
+    ],
+    "origins": [
+      26150,
+      1375,
+      1375
+    ],
+    "batch": 256,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "width": 16,
+      "groups": 0,
+      "resolution": 48,
+      "season": "learned",
+      "dropout": 0.3,
+      "crps_weight": 0.7,
+      "mae_weight": 0.1,
+      "teacher": "none",
+      "teacher_weight": 0.5,
+      "context": 12,
+      "distance": "cdf",
+      "gate": "reliable",
+      "bandwidth": 0.15,
+      "spectral": 8,
+      "neighbors": 0
+    },
+    "weights_sha256": "619d9e9cbcb724f9ff6a0a761860cd7337d4a93836e9ba2b040a4afbf93d1c37"
+  },
+  "Electricity_96": {
+    "dataset": "Electricity",
+    "horizon": 96,
+    "branch": "local",
+    "features": 321,
+    "period": 24,
+    "fold_lengths": [
+      15782,
+      5261,
+      5261
+    ],
+    "origins": [
+      15591,
+      5166,
+      5166
+    ],
+    "batch": 16,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "width": 112,
+      "groups": 16,
+      "resolution": 12,
+      "season": "learned",
+      "dropout": 0.1,
+      "crps_weight": 0.5,
+      "mae_weight": 0.75,
+      "teacher": "none",
+      "teacher_weight": 0.5,
+      "context": 12,
+      "distance": "cdf",
+      "gate": "reliable",
+      "bandwidth": 0.15,
+      "spectral": 8,
+      "neighbors": 0,
+      "arm": "moments_mae",
+      "encoder": "EMAformer"
+    },
+    "weights_sha256": "8092b76a78d2d9436cf689657198e85f65221f6d37a92f58995db7bbe9c0ed3b"
+  },
+  "Electricity_192": {
+    "dataset": "Electricity",
+    "horizon": 192,
+    "branch": "local",
+    "features": 321,
+    "period": 24,
+    "fold_lengths": [
+      15782,
+      5261,
+      5261
+    ],
+    "origins": [
+      15495,
+      5070,
+      5070
+    ],
+    "batch": 16,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 1,
+    "seed": 42,
+    "network": {
+      "width": 112,
+      "groups": 16,
+      "resolution": 12,
+      "season": "learned",
+      "dropout": 0.1,
+      "crps_weight": 0.5,
+      "mae_weight": 0.75,
+      "teacher": "none",
+      "teacher_weight": 0.5,
+      "context": 12,
+      "distance": "cdf",
+      "gate": "reliable",
+      "bandwidth": 0.15,
+      "spectral": 8,
+      "neighbors": 0,
+      "arm": "moments_mae",
+      "encoder": "EMAformer"
+    },
+    "weights_sha256": "b6da4e3bd84e3c0f1e791e60d9f8a09aa73d58445820ea2d08694f9e4cc08415"
+  },
+  "Electricity_336": {
+    "dataset": "Electricity",
+    "horizon": 336,
+    "branch": "contrast",
+    "features": 321,
+    "period": 24,
+    "fold_lengths": [
+      15782,
+      5261,
+      5261
+    ],
+    "origins": [
+      15351,
+      4926,
+      4926
+    ],
+    "batch": 64,
+    "mixed_bf16": true,
+    "epochs": 2000,
+    "selected_epoch": 50,
+    "seed": 42,
+    "network": {
+      "teacher": "none"
+    },
+    "weights_sha256": "eceb7be3679e0d9a093c50de14f594b2f611faa95b465efb7cc8e3f26a1e4d07"
+  }
+}
