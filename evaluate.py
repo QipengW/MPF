@@ -76,6 +76,7 @@ def evaluate(setting, folder=ROOT / "data", weights=None, batch=None, bootstrap=
         raise ValueError("Invalid test totals")
     row = dict(zip(scores, (total[:-1] / total[-1]).tolist()))
     row.update(targets=int(total[-1]), relative_gain_pct=100 * (1 - row["mpf"] / row["gaussian"]))
+    row["origin_win_rate"] = float((per[:, 2] < per[:, 1]).mean())
     if bootstrap:
         ci = intervals(setting, per, list(SETTINGS).index(setting), data)
         row.update(lower95_pct=float(ci[0, 0]), upper95_pct=float(ci[0, 1]))

@@ -1,6 +1,6 @@
 # MPF · Moment-Preserving Forecaster
 
-PyTorch implementation of **Learning Predictive Distributions from Intermediate Observations for Multivariate Time Series Forecasting**.
+PyTorch implementation of **Learning the Shape of Predictive Distributions in Multivariate Time Series Forecasting**.
 
 MPF predicts a marginal distribution for every variable and lead from a 96-step history. The model first estimates a mean and a standard deviation. A 163-parameter network then fits two Gaussian components under constraints that preserve both moments. This lets us measure what changes when a forecast assigns different probabilities to the tails while giving exactly the same point prediction.
 
@@ -84,6 +84,28 @@ The mean relative reduction in CRPS across 15 settings was **1.69%**. Twelve pai
 - [Benchmark scores](results/benchmark.csv) include per-setting scores, coverage, width, paired intervals and four output controls. Coverage is a fraction. Relative changes and interval endpoints are percentages.
 - [Comparison table](results/comparison.csv) reports 12 point baselines and MPF, followed by the four probabilistic forecasts. MPF ranked first in 24 and second in two of 30 MSE and MAE comparisons. Mean ranks use unrounded scores. The two MPF outputs share the same point forecasts.
 - MPF used seed 42. Baseline entries aggregate three seeds in 129 settings and one seed in 51 settings. The table includes 41 shorter baseline schedules. This repository trains and evaluates MPF. The baseline rows are archived results.
+
+## Distribution and interval checks
+
+```bash
+python mechanism.py
+python intervals.py all
+```
+
+[mechanism.py](mechanism.py) integrates a two-prefix example with a known conditional distribution. The rarer prefix occurs with probability 0.10. Weighting by realized improvement increases its normalized weight to 0.3131 and reverses the teacher's preference between a mixture and its matched Gaussian.
+
+The per-origin comparison first averages the scores of valid variables and leads at each forecast origin. The mean fraction of origins at which MPF beats the matched Gaussian is 82.98% across the 15 settings. The paired bootstrap accounts for overlap between windows.
+
+[intervals.py](intervals.py) computes probability integral transforms on the validation split already used for model selection and shape fitting. For each of the two distributions, it estimates two quantiles of these transforms in 65,536 bins. All settings are fitted before test evaluation. Only the two interval endpoints change. The original density, CRPS and point forecasts stay fixed. The script writes results to `runs/intervals/`.
+
+| 90% interval | Coverage | Mean absolute error in coverage (pp) | Width | Interval score |
+| --- | ---: | ---: | ---: | ---: |
+| Gaussian | 88.09% | 2.38 | 1.449 | 2.477 |
+| Gaussian with adjusted endpoints | 89.31% | 0.69 | 1.496 | 2.384 |
+| MPF | 86.48% | 3.92 | 1.382 | 2.413 |
+| MPF with adjusted endpoints | 89.32% | 0.79 | 1.536 | 2.388 |
+
+The [complete interval results](results/intervals.csv) give all 60 rows. The interval score is width plus 20 times the distance of an observation outside the interval. Lower scores are better. These validation-based adjustments were evaluated after the original benchmark on the same test folds.
 
 ## Training
 
